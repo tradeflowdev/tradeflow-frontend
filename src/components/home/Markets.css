@@ -1,0 +1,425 @@
+/* 종목 아이콘과 작은 그래프를 공통 크기로 맞추어 네 카드의 행 높이를 통일합니다. */
+.coin-icon {
+  --coin-color: #7187ba;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--coin-color);
+  font-size: 17px;
+  line-height: 1;
+}
+.coin-icon svg {
+  width: 15px;
+  height: 18px;
+}
+.coin-icon--eth {
+  background: #8178ed;
+}
+.coin-icon--eth svg {
+  width: 12px;
+}
+.coin-icon--sol svg {
+  width: 16px;
+  height: 16px;
+}
+.coin-icon--xrp svg {
+  width: 15px;
+  height: 15px;
+}
+.bitcoin-symbol {
+  font-family: Arial, sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+}
+.coin-initial {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+}
+.sparkline {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.markets-section {
+  padding-top: 3px;
+}
+.market-section-title {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+}
+.market-section-title > p {
+  margin: 0;
+  color: #8b94a5;
+  font-size: 11px;
+}
+.sample-badge {
+  padding: 4px 7px;
+  border: 1px solid #e7ecf7;
+  border-radius: 5px;
+  color: #8490a8;
+  background: #f8faff;
+  font-size: 9px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.market-card {
+  min-width: 0;
+  border: 1px solid #e6eaf2;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 3px 5px #24365d04,
+    0 1px 2px #24365d03;
+  overflow: hidden;
+}
+.market-card-heading {
+  min-height: 49px;
+  padding: 10px 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 1px solid #eff1f7;
+}
+.market-card-heading h3 {
+  margin: 0;
+  color: #343d51;
+  font-size: 14px;
+  letter-spacing: -0.4px;
+  font-weight: 750;
+}
+.market-category-icon {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #f0f4ff;
+  color: #4672f8;
+}
+.market-card--volume .market-card-heading {
+  background: linear-gradient(100deg, #f0f4ff, #fcfdff);
+}
+.market-card--volume .market-card-heading h3 {
+  color: #3753dc;
+}
+.market-card--recent .market-category-icon {
+  color: #ed6876;
+  background: #fff1f3;
+}
+.market-card--gainers .market-category-icon {
+  color: #29b67f;
+  background: #edfbf5;
+}
+.market-card--losers .market-category-icon {
+  color: #ed6876;
+  background: #fff1f3;
+}
+.market-currency {
+  margin-left: auto;
+  color: #a6afbf;
+  font-size: 8px;
+  letter-spacing: 0.3px;
+}
+
+/* 숫자는 고정 폭 숫자로 정렬하고, 긴 한글 종목명만 생략해 가격은 끝까지 보여줍니다. */
+.market-table-wrap {
+  padding: 0 12px 9px;
+}
+.market-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+.market-table th {
+  height: 33px;
+  color: #9aa2b1;
+  font-size: 8px;
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.market-table th span {
+  margin-left: 2px;
+  font-size: 7px;
+  font-weight: 500;
+}
+.market-table td {
+  height: 39px;
+  padding: 0;
+  color: #354054;
+  font-size: 10px;
+  font-weight: 600;
+}
+.market-table tr > :nth-child(2) {
+  width: 30%;
+}
+.market-table .market-rank {
+  width: 16px;
+  color: #8b95a8;
+  font-size: 9px;
+  font-weight: 500;
+}
+.market-table .market-price {
+  text-align: right;
+  white-space: nowrap;
+  width: 27%;
+  padding-right: 6px;
+  letter-spacing: -0.15px;
+}
+.market-table .market-change {
+  text-align: right;
+  width: 23%;
+  padding-right: 7px;
+  white-space: nowrap;
+}
+.market-table .market-chart {
+  width: 18%;
+  padding-left: 4px;
+  text-align: right;
+}
+.market-table td.market-chart > .sparkline {
+  height: 23px;
+}
+.market-table .text-up {
+  color: #17aa73;
+}
+.market-table .text-down {
+  color: #e86375;
+}
+.market-asset {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.market-asset .coin-icon {
+  width: 21px;
+  height: 21px;
+}
+.market-asset .coin-icon--btc .bitcoin-symbol {
+  font-size: 18px;
+}
+.market-asset .coin-icon svg {
+  width: 13px;
+  height: 15px;
+}
+.market-asset > span:last-child {
+  min-width: 0;
+}
+.market-asset strong {
+  display: block;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.market-asset small {
+  display: block;
+  margin-top: 1px;
+  max-width: 61px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #919bad;
+  font-size: 8px;
+  font-weight: 450;
+  line-height: 1.3;
+}
+.market-table td.market-change > span {
+  margin-left: 1px;
+  font-size: 9px;
+}
+.market-table tbody tr:hover {
+  background: #f8faff;
+}
+.sample-footnote {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 11px 1px 0;
+  color: #9aa4b6;
+  font-size: 9px;
+  line-height: 1.6;
+}
+.sample-footnote > span {
+  width: 4px;
+  height: 4px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #bbc6df;
+}
+.sample-footnote > svg {
+  display: none;
+}
+
+/* 4열 → 2열 → 1열로 전환해 각 화면에서 표의 가독성을 우선합니다. */
+@media (max-width: 1360px) {
+  .market-section-title {
+    display: block;
+  }
+  .market-section-title > p {
+    margin: 7px 0 0 34px;
+  }
+}
+@media (max-width: 1279px) {
+  .market-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .market-card-heading {
+    padding-inline: 17px;
+  }
+  .market-table-wrap {
+    padding-inline: 17px;
+  }
+  .market-table td {
+    height: 41px;
+    font-size: 12px;
+  }
+  .market-table th {
+    font-size: 10px;
+  }
+  .market-table th span {
+    font-size: 8px;
+  }
+  .market-asset strong {
+    font-size: 12px;
+  }
+  .market-asset small {
+    max-width: 100px;
+    font-size: 9px;
+  }
+  .market-asset .coin-icon {
+    width: 25px;
+    height: 25px;
+  }
+  .market-table .market-price {
+    padding-right: 12px;
+  }
+  .market-table .market-change {
+    padding-right: 15px;
+  }
+  .market-table .market-chart {
+    width: 19%;
+  }
+}
+@media (max-width: 720px) {
+  .markets-section {
+    padding-top: 17px;
+  }
+  .section-heading-title {
+    gap: 8px;
+  }
+  .market-section-title > p {
+    display: none;
+  }
+  .sample-badge {
+    font-size: 8px;
+    padding: 3px 5px;
+  }
+  .market-grid {
+    gap: 12px;
+  }
+  .market-table-wrap {
+    padding-inline: 12px;
+  }
+  .market-table td {
+    font-size: 10px;
+  }
+  .market-table th {
+    font-size: 8px;
+  }
+  .market-table th span {
+    font-size: 7px;
+  }
+  .market-asset strong {
+    font-size: 10px;
+  }
+  .market-asset small {
+    max-width: 60px;
+    font-size: 8px;
+  }
+  .market-table .market-price {
+    padding-right: 6px;
+  }
+  .market-table .market-change {
+    padding-right: 7px;
+  }
+  .market-asset .coin-icon {
+    width: 21px;
+    height: 21px;
+  }
+}
+@media (max-width: 600px) {
+  .market-grid {
+    grid-template-columns: 1fr;
+  }
+  .market-card-heading {
+    min-height: 48px;
+    padding-inline: 16px;
+  }
+  .market-table-wrap {
+    padding-inline: 16px;
+  }
+  .market-table td {
+    height: 41px;
+    font-size: 12px;
+  }
+  .market-table th {
+    font-size: 9px;
+  }
+  .market-asset strong {
+    font-size: 12px;
+  }
+  .market-asset small {
+    max-width: 82px;
+    font-size: 9px;
+  }
+  .market-asset .coin-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .market-table .market-rank {
+    width: 21px;
+  }
+  .market-table .market-change {
+    padding-right: 12px;
+  }
+  .market-table td.market-chart > .sparkline {
+    height: 25px;
+  }
+  .sample-footnote {
+    font-size: 8px;
+  }
+}
+
+/* 가장 작은 휴대폰에서도 제목과 가격이 서로 겹치거나 잘리지 않게 조정합니다. */
+@media (max-width: 400px) {
+  .markets-section .sample-badge {
+    display: none;
+  }
+  .market-table .market-price {
+    font-size: 11px;
+    padding-right: 5px;
+  }
+  .market-table .market-change {
+    font-size: 11px;
+    padding-right: 8px;
+  }
+  .market-table .market-rank {
+    width: 17px;
+  }
+}

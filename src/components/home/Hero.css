@@ -1,0 +1,886 @@
+/* 넓은 배경 그라데이션은 패널 주변에만 두어 금융 화면의 밝고 차분한 인상을 유지합니다. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 32%, #e9edff 0%, #f2f5ff8a 36%, #fff0 70%),
+    linear-gradient(180deg, #f6f8ff 0%, #fff 100%);
+}
+.hero-inner {
+  min-height: 423px;
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  align-items: center;
+  gap: 14px;
+  padding-block: 35px 29px;
+}
+.hero-copy {
+  position: relative;
+  z-index: 3;
+  padding-left: 12px;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 17px;
+  color: #5b6b9a;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: -0.1px;
+}
+.hero-eyebrow > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5079f8;
+  box-shadow: 0 0 0 4px #5079f80c;
+}
+.hero h1 {
+  margin: 0;
+  color: #161f37;
+  font-size: clamp(43px, 4.3vw, 64px);
+  font-weight: 850;
+  line-height: 1.04;
+  letter-spacing: -2.8px;
+}
+.hero h1 > span {
+  display: block;
+  margin-top: 11px;
+  color: #252e46;
+  font-size: clamp(24px, 2.55vw, 36px);
+  font-weight: 780;
+  line-height: 1.3;
+  letter-spacing: -1.6px;
+}
+.hero-description {
+  margin: 20px 0 23px;
+  color: #737d90;
+  font-size: 14px;
+  line-height: 1.85;
+  font-weight: 450;
+  letter-spacing: -0.3px;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.hero-actions > .button {
+  min-height: 46px;
+  padding-inline: 23px;
+  font-size: 13px;
+}
+.hero-actions > .button--primary {
+  min-width: 143px;
+}
+.hero-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding: 0;
+  margin: 22px 0 0;
+  list-style: none;
+}
+.hero-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #7c8598;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hero-benefits svg {
+  color: #4774ff;
+  background: #edf2ff;
+  border-radius: 50%;
+  padding: 1px;
+}
+
+/* 대시보드의 내용은 실제 HTML이며, 바깥 프레임에만 원근·회전 효과를 적용합니다. */
+.hero-scene {
+  position: relative;
+  height: 352px;
+  min-width: 0;
+  isolation: isolate;
+}
+.scene-glow {
+  position: absolute;
+  inset: 15% -7% -3% 1%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #9ea8ff35 0%, #b4c7ff24 42%, #fff0 72%);
+  filter: blur(12px);
+  z-index: -2;
+}
+.dashboard-frame {
+  position: absolute;
+  top: 23px;
+  left: 12%;
+  width: 81%;
+  height: 283px;
+  display: flex;
+  padding: 7px;
+  border: 1px solid #c7d1ff;
+  border-radius: 22px;
+  background: linear-gradient(
+    140deg,
+    #d9e3ff 0%,
+    #ffffff 48%,
+    #d9ddff 82%,
+    #aebeff 100%
+  );
+  box-shadow:
+    7px 12px 0 -2px #a7b6f5a6,
+    14px 26px 28px -12px #7b80cf55,
+    2px 4px 4px #fff9 inset,
+    -3px -4px 6px #829df860 inset;
+  transform: perspective(1300px) rotateY(-9deg) rotateX(6deg) rotateZ(-4deg);
+  transform-origin: center;
+  z-index: 2;
+}
+.visual-sidebar {
+  flex: 0 0 51px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 4px 12px;
+  background: linear-gradient(165deg, #6679ca, #34458f 66%, #334485);
+  color: #dae1ff;
+  border-radius: 15px 0 0 15px;
+}
+.visual-sidebar-brand {
+  width: 39px;
+  height: 21px;
+  overflow: hidden;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.visual-sidebar-brand .logo {
+  font-size: 7px;
+  gap: 1px;
+  letter-spacing: -0.3px;
+}
+.visual-sidebar-brand .logo-symbol {
+  display: none;
+}
+.visual-sidebar-brand .logo-accent {
+  color: #fff;
+}
+.visual-sidebar > span:not(:first-child) {
+  width: 32px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  opacity: 0.78;
+}
+.visual-sidebar > .visual-nav-active {
+  color: #fff;
+  background: #ffffff2e;
+  box-shadow: 0 2px 4px #24376c16;
+  opacity: 1 !important;
+}
+.visual-sidebar .visual-nav-bottom {
+  margin-top: auto;
+}
+.visual-dashboard {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 13px 10px;
+  background: #f6f8ff;
+  border-radius: 0 14px 14px 0;
+  overflow: hidden;
+}
+.visual-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 24px;
+}
+.visual-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #a2adc3;
+  font-size: 7px;
+}
+.demo-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 22px;
+  padding: 3px 5px 3px 8px;
+  border: 1px solid #d2d9e9;
+  border-radius: 20px;
+  color: #8894ad;
+  background: #e4e9f6;
+  box-shadow: 0 2px 4px #3b55ed19;
+  font-size: 7px;
+  font-weight: 700;
+}
+.demo-toggle--on {
+  color: white;
+  border-color: #7192ff;
+  background: linear-gradient(100deg, #5683ff, #3a50f4);
+}
+.demo-toggle > i {
+  width: 14px;
+  height: 14px;
+  margin-left: 3px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 2px #14349e3b;
+}
+.visual-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 10px;
+}
+.visual-heading h2 {
+  margin: 0;
+  color: #354366;
+  font-size: 12px;
+  letter-spacing: -0.4px;
+  font-weight: 800;
+}
+.visual-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 6px;
+  color: #27a671;
+  border-radius: 20px;
+  background: #e1f8ec;
+  font-size: 7px;
+  font-weight: 700;
+}
+.visual-status i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.visual-status--paused {
+  color: #a57c3e;
+  background: #fff2d9;
+}
+.visual-demo-badge {
+  margin-left: auto;
+  font-size: 6px;
+  letter-spacing: 0.8px;
+  color: #b0b9cc;
+}
+.visual-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 9px;
+}
+.visual-chart-card {
+  min-width: 0;
+  height: 158px;
+  padding: 10px 10px 7px;
+  background: #fff;
+  border: 1px solid #edf0fa;
+  border-radius: 8px;
+  box-shadow: 0 3px 6px #34519006;
+}
+.visual-chart-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #8c96aa;
+  font-size: 7px;
+}
+.visual-chart-value {
+  display: block;
+  margin-top: 5px;
+  color: #334362;
+  font-size: 20px;
+  letter-spacing: -0.6px;
+}
+.visual-chart-value > span {
+  margin-left: 3px;
+  font-size: 9px;
+  font-weight: 600;
+}
+.visual-chart-caption {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #9da8bc;
+  font-size: 5.5px;
+  margin-top: 5px;
+}
+.visual-chart-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #29bd8a;
+}
+.visual-chart-caption > span:last-child {
+  margin-left: auto;
+}
+.visual-chart-grid {
+  height: 66px;
+  margin-top: 4px;
+  background: repeating-linear-gradient(
+    to top,
+    transparent,
+    transparent calc(33.333% - 1px),
+    #f0f4f9 calc(33.333% - 1px),
+    #f0f4f9 33.333%
+  );
+}
+.visual-chart-grid > .sparkline {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.visual-chart-axis {
+  display: flex;
+  justify-content: space-between;
+  color: #b4bcca;
+  font-size: 5px;
+  padding-top: 4px;
+}
+.visual-stat-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.visual-stat-card {
+  min-height: 57px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #edf0fa;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 3px 6px #34519006;
+}
+.visual-stat-icon {
+  display: grid;
+  place-items: center;
+  color: #5a7bf5;
+}
+.visual-stat-icon--green {
+  color: #35bb92;
+}
+.visual-stat-card small {
+  display: block;
+  color: #9aa5ba;
+  font-size: 6px;
+  margin-bottom: 5px;
+}
+.visual-stat-card strong {
+  display: block;
+  color: #3a4865;
+  font-size: 10px;
+  white-space: nowrap;
+  letter-spacing: -0.3px;
+}
+.visual-stat-card strong > span {
+  margin-left: 2px;
+  font-size: 6px;
+}
+.visual-stat-card .visual-no-performance {
+  color: #25b17b;
+  font-size: 14px;
+  line-height: 1;
+}
+.visual-no-performance em {
+  font-size: 6px;
+  margin-left: 5px;
+  font-style: normal;
+  color: #a2adbe;
+  font-weight: 500;
+}
+.visual-health-card {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  color: #6f88c0;
+  font-size: 5.5px;
+}
+.visual-health-card b {
+  margin-left: 3px;
+  font-weight: 500;
+  color: #a3aec1;
+}
+.visual-health-card > svg:last-child {
+  margin-left: auto;
+  color: #28b682;
+}
+.visual-bottom-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+  padding: 6px 7px;
+  border: 1px solid #edf0fa;
+  border-radius: 6px;
+  background: white;
+  font-size: 6px;
+  color: #677a9b;
+}
+.visual-bottom-row > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.visual-bottom-row .coin-icon {
+  width: 14px;
+  height: 14px;
+  font-size: 12px;
+}
+.visual-bottom-row > span:nth-child(2) {
+  margin-left: auto;
+  color: #3eb385;
+}
+.visual-bottom-row > span:nth-child(2) i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.visual-bottom-row > span:last-child {
+  color: #9aa7bf;
+}
+
+/* 궤도와 동전의 테두리·측면을 CSS로 그려 별도의 히어로 이미지 없이 입체감을 만듭니다. */
+.scene-orbit {
+  position: absolute;
+  width: 100%;
+  height: 120px;
+  top: 133px;
+  left: 0;
+  border: 1px solid #c1d3ff80;
+  border-radius: 50%;
+  background: linear-gradient(175deg, #ccdcff12, #b8d3ff2e, #a8c3ff13);
+  transform: rotate(-17deg);
+  pointer-events: none;
+}
+.scene-orbit--back {
+  z-index: -1;
+  box-shadow:
+    0 14px 0 -3px #bed3ff30,
+    inset 0 4px 8px #b5cbff2a;
+}
+.scene-orbit--front {
+  z-index: 1;
+  clip-path: inset(66% 0 0);
+  border-bottom: 6px solid #c5d6ff61;
+  opacity: 0.9;
+}
+.floating-coin {
+  position: absolute;
+  border-radius: 50%;
+}
+.floating-coin > .coin-icon {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.floating-coin--btc {
+  z-index: 5;
+  width: 100px;
+  height: 111px;
+  top: 187px;
+  left: 1%;
+  transform: rotate(15deg);
+  padding: 5px;
+  border: 2px solid #fff0b4;
+  background: linear-gradient(115deg, #ffebaa, #ffd05f 45%, #e68a23);
+  box-shadow:
+    6px 5px 0 #edaa42,
+    9px 9px 0 #f6c569,
+    12px 16px 18px #ad77291c,
+    inset 2px 0 2px #fff;
+}
+.floating-coin--btc .coin-icon {
+  border: 3px solid #ffd68a;
+  background: radial-gradient(
+    ellipse at 30% 15%,
+    #ffc865,
+    #ffa824 60%,
+    #f6a03a
+  );
+  box-shadow:
+    inset 2px 1px 3px #fff4b4a6,
+    inset -2px -3px 3px #d98221;
+  color: white;
+  font-size: 77px;
+  text-shadow: 2px 3px #d7904b;
+}
+.floating-coin--btc .bitcoin-symbol {
+  font-size: inherit;
+}
+.floating-coin--eth {
+  z-index: 1;
+  width: 78px;
+  height: 89px;
+  top: 32px;
+  left: 0;
+  transform: rotate(-20deg);
+  padding: 5px;
+  border: 2px solid #d5d6ff;
+  background: linear-gradient(130deg, #eeecff, #a9a4f3);
+  box-shadow:
+    6px 5px 0 #a8a6f1,
+    10px 10px 20px #8e8cca22,
+    inset 1px 1px 2px white;
+}
+.floating-coin--eth .coin-icon {
+  border: 2px solid #cac6ff;
+  background: radial-gradient(ellipse at 30% 20%, #d7d4ff, #b7b0fc 80%);
+  color: #7766ec;
+  box-shadow: inset 2px 2px 8px #fff8;
+}
+.floating-coin--eth .coin-icon svg {
+  width: 35px;
+  height: 50px;
+  filter: drop-shadow(1px 2px 1px #6862ca44);
+}
+.floating-coin--sol {
+  z-index: 4;
+  width: 75px;
+  height: 82px;
+  right: -2%;
+  top: 200px;
+  transform: rotate(13deg);
+  border: 2px solid #c9d1ff;
+  padding: 4px;
+  background: linear-gradient(135deg, #aebcf7, #6579cc);
+  box-shadow:
+    5px 4px 0 #97a6ed,
+    9px 11px 15px #6f78c52b;
+}
+.floating-coin--sol .coin-icon {
+  border: 2px solid #7184cb;
+  background: radial-gradient(ellipse at 30% 10%, #697fc6, #3d4e91);
+  box-shadow: inset 2px 2px 5px #c7ccff66;
+}
+.floating-coin--sol .coin-icon svg {
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(2px 3px 1px #303c8180);
+}
+.scene-caption {
+  position: absolute;
+  bottom: 2px;
+  right: 12%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #939fbe;
+  font-size: 8px;
+  letter-spacing: 0.1px;
+}
+
+/* 모바일에서는 소개 다음에 비주얼을 배치하고 내부 패널의 비율을 유지합니다. */
+@media (min-width: 1600px) {
+  .hero-inner {
+    min-height: 443px;
+  }
+  .hero-scene {
+    height: 370px;
+  }
+  .dashboard-frame {
+    top: 30px;
+    height: 300px;
+  }
+  .visual-chart-card {
+    height: 174px;
+  }
+  .visual-chart-grid {
+    height: 78px;
+  }
+  .visual-stat-card {
+    min-height: 64px;
+  }
+}
+@media (max-width: 1200px) {
+  .hero-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero-copy {
+    padding-left: 0;
+  }
+  .hero-benefits {
+    gap: 11px;
+  }
+  .dashboard-frame {
+    left: 9%;
+    width: 86%;
+  }
+  .floating-coin--btc {
+    width: 82px;
+    height: 92px;
+    top: 207px;
+  }
+  .floating-coin--btc .coin-icon {
+    font-size: 65px;
+  }
+  .floating-coin--eth {
+    width: 64px;
+    height: 76px;
+    top: 43px;
+  }
+  .floating-coin--sol {
+    width: 61px;
+    height: 69px;
+    right: -3%;
+  }
+  .visual-sidebar {
+    flex-basis: 40px;
+  }
+  .visual-breadcrumb {
+    font-size: 6px;
+  }
+  .visual-stat-card {
+    gap: 4px;
+    padding-inline: 5px;
+  }
+  .visual-stat-icon svg {
+    width: 14px;
+  }
+  .visual-chart-value {
+    font-size: 18px;
+  }
+}
+@media (max-width: 980px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding-block: 40px 22px;
+  }
+  .hero-copy {
+    min-width: 0;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 57px;
+  }
+  .hero h1 > span {
+    font-size: 31px;
+  }
+  .hero-actions,
+  .hero-benefits {
+    justify-content: center;
+  }
+  .hero-description {
+    margin-block: 18px 22px;
+  }
+  .hero-benefits {
+    margin-top: 19px;
+    gap: 18px;
+  }
+  .hero-scene {
+    width: min(620px, 100%);
+    margin-inline: auto;
+    height: 345px;
+    margin-top: 8px;
+  }
+  .dashboard-frame {
+    width: 81%;
+    left: 12%;
+  }
+  .floating-coin--btc {
+    width: 96px;
+    height: 107px;
+    left: 1%;
+    top: 195px;
+  }
+  .floating-coin--eth {
+    width: 78px;
+    height: 88px;
+    left: 1%;
+  }
+  .floating-coin--sol {
+    right: 0;
+    width: 75px;
+    height: 82px;
+  }
+  .visual-sidebar {
+    flex-basis: 51px;
+  }
+}
+@media (max-width: 540px) {
+  .hero-inner {
+    padding-block: 30px 15px;
+  }
+  .hero-eyebrow {
+    font-size: 10px;
+    margin-bottom: 15px;
+  }
+  .hero h1 {
+    font-size: 48px;
+    letter-spacing: -2.5px;
+  }
+  .hero h1 > span {
+    font-size: 25px;
+    letter-spacing: -1.2px;
+    margin-top: 9px;
+  }
+  .hero-description {
+    font-size: 12px;
+    line-height: 1.85;
+  }
+  .hero-actions {
+    gap: 9px;
+  }
+  .hero-actions .button {
+    min-height: 44px;
+    font-size: 12px;
+    padding-inline: 15px;
+  }
+  .hero-actions .button--primary {
+    min-width: 120px;
+  }
+  .hero-benefits {
+    gap: 10px;
+  }
+  .hero-benefits li {
+    font-size: 8px;
+    gap: 3px;
+  }
+  .hero-benefits svg {
+    width: 12px;
+  }
+  .hero-scene {
+    width: 430px;
+    max-width: none;
+    justify-self: center;
+    margin-inline: 0;
+    height: 292px;
+    margin-top: 12px;
+    transform: scale(0.88);
+    transform-origin: center top;
+    margin-bottom: -35px;
+  }
+  .dashboard-frame {
+    top: 20px;
+    height: 252px;
+    width: 81%;
+    padding: 6px;
+  }
+  .visual-sidebar {
+    flex-basis: 35px;
+    padding-top: 13px;
+    gap: 8px;
+  }
+  .visual-sidebar > span:not(:first-child) {
+    width: 25px;
+    height: 25px;
+  }
+  .visual-sidebar-brand {
+    width: 30px;
+  }
+  .visual-sidebar-brand .logo {
+    font-size: 5px;
+  }
+  .visual-sidebar svg {
+    width: 14px;
+  }
+  .visual-dashboard {
+    padding-inline: 9px;
+  }
+  .visual-breadcrumb {
+    font-size: 5px;
+  }
+  .visual-heading {
+    gap: 5px;
+  }
+  .visual-heading h2 {
+    font-size: 10px;
+  }
+  .visual-chart-card {
+    height: 135px;
+    padding: 8px;
+  }
+  .visual-chart-value {
+    font-size: 16px;
+  }
+  .visual-chart-grid {
+    height: 49px;
+  }
+  .visual-chart-caption {
+    font-size: 4px;
+  }
+  .visual-stat-card {
+    min-height: 47px;
+    padding: 6px 4px;
+    gap: 4px;
+  }
+  .visual-stat-card strong {
+    font-size: 8px;
+  }
+  .visual-stat-card small {
+    font-size: 5px;
+  }
+  .visual-stat-icon svg {
+    width: 12px;
+  }
+  .visual-health-card {
+    font-size: 4px;
+    gap: 2px;
+    padding: 4px 2px;
+  }
+  .visual-health-card > svg {
+    width: 10px;
+  }
+  .floating-coin--btc {
+    width: 74px;
+    height: 85px;
+    top: 190px;
+    left: 0;
+  }
+  .floating-coin--btc .coin-icon {
+    font-size: 57px;
+  }
+  .floating-coin--eth {
+    width: 59px;
+    height: 69px;
+    top: 30px;
+    left: 0;
+  }
+  .floating-coin--eth svg {
+    width: 27px;
+  }
+  .floating-coin--sol {
+    width: 58px;
+    height: 64px;
+    top: 183px;
+    right: -1%;
+  }
+  .floating-coin--sol svg {
+    width: 31px;
+  }
+  .scene-orbit {
+    top: 130px;
+    height: 95px;
+  }
+  .scene-caption {
+    bottom: -9px;
+    right: 14%;
+    font-size: 7px;
+  }
+}
+@media (max-width: 390px) {
+  .hero h1 > span {
+    font-size: 23px;
+  }
+  .hero-scene {
+    transform: scale(0.77);
+    height: 270px;
+    margin-bottom: -38px;
+  }
+}

@@ -1,0 +1,334 @@
+/* 네이티브 모달의 기본 테두리를 재정의하고 배경과 포커스는 브라우저 동작을 활용합니다. */
+.preview-dialog {
+  position: fixed;
+  width: min(470px, calc(100% - 36px));
+  max-height: calc(100dvh - 60px);
+  padding: 35px;
+  border: 1px solid #e4eafb;
+  border-radius: 20px;
+  color: var(--text);
+  background: #fff;
+  box-shadow: 0 24px 100px #182c6330;
+  overscroll-behavior: contain;
+}
+.preview-dialog::backdrop {
+  background: #1b2c514f;
+  backdrop-filter: blur(5px);
+}
+.preview-dialog--market {
+  width: min(720px, calc(100% - 36px));
+}
+.dialog-close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  color: #8e99ae;
+}
+.dialog-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #728ad3;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+.preview-dialog h2 {
+  margin: 0;
+  color: #2c3853;
+  font-size: 25px;
+  letter-spacing: -1px;
+  line-height: 1.4;
+}
+.dialog-description {
+  margin: 13px 0 23px;
+  color: #8a96ad;
+  font-size: 13px;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+.preview-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 20px 0;
+  padding: 13px;
+  border-radius: 9px;
+  color: #7887a5;
+  background: #f4f7ff;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.preview-notice > svg {
+  margin-top: 2px;
+  color: #6d87ca;
+}
+.dialog-tags {
+  display: flex;
+  gap: 6px;
+  margin-top: 15px;
+}
+.dialog-tags > span {
+  padding: 5px 8px;
+  border-radius: 5px;
+  color: #758ac5;
+  background: #f0f4ff;
+  font-size: 10px;
+}
+.dialog-strategy-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block: 22px;
+  padding: 20px 10px 14px;
+  border: 1px solid #edf1fa;
+  border-radius: 10px;
+  background: linear-gradient(#fff, #f8faff);
+}
+.dialog-strategy-chart > .sparkline {
+  height: 100px;
+}
+.dialog-strategy-chart > span {
+  color: #9eaac2;
+  text-align: center;
+  font-size: 10px;
+}
+.dialog-performance {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #8e9ab0;
+  font-size: 12px;
+}
+.dialog-performance > strong {
+  color: #6c7b98;
+  font-weight: 600;
+}
+
+/* 인증 입력은 필드별 검증 결과와 API 오류를 함께 표시합니다. */
+.auth-preview form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.auth-field > label {
+  color: #586782;
+  font-size: 12px;
+  font-weight: 650;
+}
+.auth-preview input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid #dfe6f2;
+  border-radius: 9px;
+  color: #394963;
+  background: #fbfcff;
+  font-size: 12px;
+}
+.auth-preview input::placeholder {
+  color: #b3bdce;
+}
+
+/* 오류 원인은 입력란과 연결하고, 색상과 텍스트로 함께 표시합니다. */
+.auth-preview input[aria-invalid="true"] {
+  border-color: #cf435a;
+  background: #fff9fa;
+}
+.auth-preview input[aria-invalid="true"]:focus-visible {
+  outline-color: #cf435a;
+}
+.auth-field-error {
+  margin: 0;
+  color: #b82c45;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.auth-preview form > .button {
+  margin-top: 5px;
+}
+.auth-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 8px;
+  color: #409778;
+  background: #f0fbf6;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.auth-feedback > svg {
+  margin-top: 2px;
+}
+.auth-request-error { margin: 0; padding: 12px; border-radius: 8px; background: #fff1f3; color: #b82c45; font-size: 12px; line-height: 1.6; }
+.auth-switch {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  color: #a1abc0;
+  font-size: 11px;
+  margin: 22px 0 0;
+}
+.auth-switch > button {
+  padding: 0;
+  border: 0;
+  color: var(--blue);
+  background: transparent;
+  font-size: inherit;
+}
+.information-preview ol {
+  padding: 0;
+  margin: 24px 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.information-preview li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #74839e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.information-preview li > span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  color: #6c85ca;
+  background: #eff3ff;
+  font-size: 11px;
+}
+.information-preview > .button {
+  width: 100%;
+}
+.market-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 13px;
+  border: 1px solid #e3e9f4;
+  border-radius: 10px;
+  color: #96a4bf;
+  background: #fbfcff;
+}
+.market-search input {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #445575;
+  font-size: 12px;
+}
+.market-search input::placeholder {
+  color: #abb7cb;
+}
+.dialog-market-scroll {
+  max-height: 50dvh;
+  overflow-y: auto;
+  margin-top: 15px;
+}
+.dialog-market-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.dialog-market-table th {
+  position: sticky;
+  top: 0;
+  height: 36px;
+  background: white;
+  color: #9aa7bd;
+  text-align: right;
+  font-size: 10px;
+  font-weight: 500;
+}
+.dialog-market-table th:first-child {
+  text-align: left;
+}
+.dialog-market-table td {
+  height: 54px;
+  padding-block: 6px;
+  border-bottom: 1px solid #f0f3f9;
+  text-align: right;
+  font-size: 12px;
+}
+.dialog-market-table td:first-child {
+  text-align: left;
+}
+.dialog-market-table td:first-child > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.dialog-market-table strong,
+.dialog-market-table small {
+  display: block;
+}
+.dialog-market-table small {
+  color: #a0acc0;
+  font-size: 9px;
+  margin-top: 3px;
+}
+.dialog-market-table td:last-child,
+.dialog-market-table th:last-child {
+  width: 95px;
+  padding-left: 22px;
+}
+.dialog-market-table .sparkline {
+  width: 100%;
+  height: 27px;
+}
+.market-search-empty {
+  padding-block: 35px;
+  color: #8998b3;
+  text-align: center;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .preview-dialog {
+    padding: 30px 22px 24px;
+  }
+  .preview-dialog h2 {
+    font-size: 22px;
+  }
+  .dialog-description {
+    font-size: 12px;
+  }
+  .preview-notice {
+    font-size: 10px;
+  }
+  .dialog-market-table td {
+    font-size: 10px;
+  }
+  .dialog-market-table th {
+    font-size: 9px;
+  }
+  .dialog-market-table td:last-child,
+  .dialog-market-table th:last-child {
+    width: 65px;
+    padding-left: 15px;
+  }
+  .dialog-market-table td:first-child > span {
+    gap: 6px;
+  }
+  .dialog-market-table td:first-child .coin-icon {
+    width: 21px;
+    height: 21px;
+  }
+  .dialog-market-table small {
+    max-width: 70px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}

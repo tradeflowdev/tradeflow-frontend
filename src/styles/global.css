@@ -1,0 +1,308 @@
+/* 공통 디자인 토큰을 한곳에 두어 색상과 간격의 일관성을 유지합니다. */
+:root {
+  font-family:
+    "Pretendard Variable",
+    Pretendard,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Apple SD Gothic Neo",
+    "Noto Sans KR",
+    sans-serif;
+  color: #202637;
+  background: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --blue: #3454f5;
+  --indigo: #4438e7;
+  --text: #202637;
+  --muted: #838c9f;
+  --border: #e9edf5;
+  --green: #14ab76;
+  --red: #ed6173;
+  --radius: 14px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+button,
+input {
+  font: inherit;
+}
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+a,
+input {
+  outline-offset: 5px;
+}
+:focus-visible {
+  outline: 3px solid #6381ff;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+svg {
+  flex-shrink: 0;
+}
+::selection {
+  color: #263cd1;
+  background: #e5ebff;
+}
+.container {
+  width: min(1400px, calc(100% - 96px));
+  margin-inline: auto;
+}
+.text-up {
+  color: var(--green);
+}
+.text-down {
+  color: var(--red);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: -100px;
+  left: 20px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--blue);
+  box-shadow: 0 4px 20px #283c6433;
+}
+.skip-link:focus {
+  top: 15px;
+}
+
+/* 브랜드와 기본 버튼을 재사용해 헤더·본문·하단 CTA의 인상을 통일합니다. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 25px;
+  font-weight: 850;
+  letter-spacing: -1px;
+}
+.logo-accent {
+  color: #3349d7;
+}
+.logo-symbol {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 29px;
+  width: 31px;
+}
+.logo-symbol i {
+  display: block;
+  width: 8px;
+  border-radius: 3px;
+  background: linear-gradient(160deg, #69a4ff, #3545f5 74%, #4b30de);
+  box-shadow: inset 0 1px 1px #ffffff91;
+}
+.logo-symbol i:nth-child(1) {
+  height: 12px;
+}
+.logo-symbol i:nth-child(2) {
+  height: 21px;
+}
+.logo-symbol i:nth-child(3) {
+  height: 29px;
+}
+.logo--compact {
+  font-size: 20px;
+}
+.logo--compact .logo-symbol {
+  transform: scale(0.8);
+  transform-origin: left center;
+  width: 27px;
+}
+.button {
+  min-height: 46px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 0 23px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    box-shadow 0.18s,
+    transform 0.18s;
+  white-space: nowrap;
+}
+.button:hover {
+  transform: translateY(-1px);
+}
+.button:active {
+  transform: translateY(0);
+}
+.button--primary {
+  background: linear-gradient(120deg, #3977fb, #3547f5 70%, #3d37e9);
+  color: #fff;
+  box-shadow:
+    0 4px 10px #3557ef25,
+    inset 0 1px 1px #ffffff35;
+}
+.button--primary:hover {
+  background: linear-gradient(120deg, #2869ed, #2e39de);
+  box-shadow: 0 7px 18px #3557ef32;
+}
+.button--outline {
+  border-color: #dfe5f0;
+  background: #fff;
+  color: #323c53;
+  box-shadow: 0 2px 3px #20305905;
+}
+.button--outline:hover {
+  border-color: #b7c6fa;
+  background: #f8faff;
+  color: var(--blue);
+}
+.button--soft {
+  color: var(--blue);
+  border-color: #dce4ff;
+  background: #f5f7ff;
+}
+.button--soft:hover {
+  border-color: #bbcafa;
+  background: #edf1ff;
+}
+.icon-button {
+  width: 38px;
+  height: 38px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+.icon-button:hover {
+  background: #f1f4fc;
+  color: var(--blue);
+}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.section-heading-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.section-heading-title > svg {
+  color: var(--blue);
+}
+.section-heading h2 {
+  margin: 0;
+  color: #21283a;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+.section-heading p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.text-link:hover {
+  color: #2338bf;
+}
+
+/* 모바일에서 글자가 눌리지 않도록 콘텐츠 폭과 공통 요소를 함께 줄입니다. */
+@media (max-width: 1200px) {
+  .container {
+    width: calc(100% - 64px);
+  }
+}
+@media (max-width: 720px) {
+  .container {
+    width: calc(100% - 36px);
+  }
+  .section-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .section-heading h2 {
+    font-size: 20px;
+  }
+  .section-heading p {
+    font-size: 11px;
+  }
+  .text-link {
+    font-size: 11px;
+  }
+}
+@media (max-width: 400px) {
+  .section-heading h2 {
+    font-size: 18px;
+    white-space: nowrap;
+  }
+  .section-heading > .text-link {
+    font-size: 10px;
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,12 @@
+# 의존성과 빌드 결과는 소스 저장소에 포함하지 않습니다.
+node_modules/
+dist/
+.test-build/
+*.tsbuildinfo
+
+# 개인 환경 설정과 임시 검증 파일을 제외합니다.
+.env
+.env.*
+!.env.example
+.DS_Store
+*.local

@@ -1,0 +1,12 @@
+{
+  // 인증 상태 테스트를 Node의 기본 테스트 도구로 실행합니다.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": ".test-build",
+    "rootDir": "."
+  },
+  "include": ["tests/**/*.ts", "src/lib/authSession.ts", "src/lib/identityApi.ts"]
+}

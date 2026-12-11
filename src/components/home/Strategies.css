@@ -1,0 +1,268 @@
+/* 전략 카드는 동일한 정보 계층을 유지하고, 성과 대신 데이터 준비 상태를 보여줍니다. */
+.strategies-section {
+  margin-top: 35px;
+}
+.strategies-section .section-heading {
+  margin-bottom: 17px;
+}
+.strategies-section .strategies-subtitle {
+  margin: 6px 0 0 33px;
+  color: #8d97aa;
+  font-size: 11px;
+}
+.strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  scroll-margin-top: 100px;
+}
+.strategy-card {
+  min-width: 0;
+  padding: 20px 20px 14px;
+  border: 1px solid #e6ebf4;
+  border-radius: 13px;
+  background: linear-gradient(140deg, #fff, #fcfdff);
+  box-shadow: 0 2px 5px #22365a04;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.strategy-card:hover {
+  border-color: #ced9fa;
+  box-shadow: 0 8px 24px #3f5c9c0a;
+  transform: translateY(-3px);
+}
+.strategy-card-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.strategy-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+}
+.strategy-card--orange .strategy-icon {
+  color: #ed9b29;
+  background: #fff5e5;
+}
+.strategy-card--blue .strategy-icon {
+  color: #38a7df;
+  background: #eaf8ff;
+}
+.strategy-card--purple .strategy-icon {
+  color: #7362ec;
+  background: #f2eeff;
+}
+.strategy-card-identity {
+  min-width: 0;
+}
+.strategy-card h3 {
+  margin: 0 0 6px;
+  color: #30394d;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+.strategy-tags {
+  display: flex;
+  gap: 5px;
+}
+.strategy-tags > span {
+  border-radius: 4px;
+  padding: 3px 5px;
+  background: #edf2ff;
+  color: #6681cb;
+  font-size: 8px;
+  line-height: 1;
+  font-weight: 600;
+}
+.strategy-tags > span + span {
+  background: #f0f2f6;
+  color: #929bae;
+}
+.strategy-market-label {
+  margin-left: auto;
+  color: #b3bdd0;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.4px;
+}
+.strategy-description {
+  margin: 13px 0 14px;
+  max-width: 335px;
+  min-height: 36px;
+  color: #8b94a7;
+  font-size: 11px;
+  line-height: 1.75;
+  letter-spacing: -0.15px;
+  word-break: keep-all;
+}
+.strategy-chart-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 11px;
+  border-top: 1px solid #eff2f7;
+}
+.strategy-chart-row > span > small {
+  display: block;
+  color: #a1aabd;
+  font-size: 9px;
+}
+.strategy-chart-row > span > strong {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  color: #929fb7;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+}
+.strategy-chart-row > span > strong > svg {
+  color: #b1bbce;
+}
+.strategy-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  width: 115px;
+  padding-top: 4px;
+}
+.strategy-chart .sparkline {
+  height: 30px;
+  opacity: 0.68;
+}
+.strategy-chart > small {
+  color: #b0b9ca;
+  font-size: 7px;
+}
+.strategy-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.strategy-card-footer > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #a0a9ba;
+  font-size: 8px;
+}
+.strategy-card-footer > span > svg {
+  color: #8c9cb9;
+}
+.strategy-card-footer > .button {
+  min-height: 31px;
+  padding-inline: 10px;
+  border-radius: 7px;
+  font-size: 10px;
+  gap: 6px;
+}
+@media (max-width: 1200px) {
+  .strategy-card {
+    padding: 17px 15px 14px;
+  }
+  .strategy-card h3 {
+    font-size: 14px;
+  }
+  .strategy-card-footer > span {
+    font-size: 7px;
+  }
+  .strategy-card-footer > .button {
+    padding-inline: 8px;
+    font-size: 9px;
+  }
+}
+@media (max-width: 980px) {
+  .strategy-grid {
+    gap: 12px;
+  }
+  .strategy-card-top {
+    gap: 8px;
+  }
+  .strategy-card h3 {
+    font-size: 12px;
+  }
+  .strategy-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .strategy-icon > svg {
+    width: 20px;
+  }
+  .strategy-market-label {
+    display: none;
+  }
+  .strategy-description {
+    font-size: 10px;
+    min-height: 52px;
+  }
+  .strategy-card-footer > span {
+    display: none;
+  }
+  .strategy-card-footer > .button {
+    width: 100%;
+    font-size: 11px;
+    min-height: 35px;
+  }
+  .strategy-chart {
+    width: 83px;
+  }
+}
+@media (max-width: 600px) {
+  .strategies-section {
+    margin-top: 28px;
+  }
+  .strategy-grid {
+    grid-template-columns: 1fr;
+  }
+  .strategy-card {
+    padding: 19px;
+  }
+  .strategy-icon {
+    width: 39px;
+    height: 39px;
+  }
+  .strategy-card-top {
+    gap: 12px;
+  }
+  .strategy-card h3 {
+    font-size: 16px;
+  }
+  .strategy-tags > span {
+    font-size: 9px;
+  }
+  .strategy-description {
+    font-size: 12px;
+    min-height: 0;
+    margin-block: 15px;
+  }
+  .strategy-market-label {
+    display: block;
+  }
+  .strategy-chart {
+    width: 135px;
+  }
+  .strategy-card-footer > span {
+    display: flex;
+    font-size: 9px;
+  }
+  .strategy-card-footer > .button {
+    width: auto;
+    font-size: 11px;
+    padding-inline: 11px;
+  }
+  .strategies-section .strategies-subtitle {
+    font-size: 10px;
+  }
+}

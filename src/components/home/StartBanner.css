@@ -1,0 +1,119 @@
+/* 하단 CTA는 옅은 배경과 선명한 버튼으로 마무리하며 핵심 장점을 짧게 반복합니다. */
+.start-banner {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 92px;
+  margin-top: 27px;
+  padding: 19px 23px;
+  border: 1px solid #e8edff;
+  border-radius: 14px;
+  background: linear-gradient(108deg, #eff4ff, #f7f9ff 54%, #eff1ff);
+}
+.start-banner-icon {
+  display: grid;
+  place-items: center;
+  color: #3e6cf9;
+}
+.start-banner-copy h2 {
+  margin: 0;
+  color: #354461;
+  font-size: 16px;
+  letter-spacing: -0.6px;
+  font-weight: 750;
+}
+.start-banner-copy p {
+  margin: 6px 0 0;
+  color: #8795ae;
+  font-size: 10px;
+}
+.start-banner-benefits {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 24px;
+  flex: 1;
+  padding-inline: 15px;
+}
+.start-banner-benefits > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.start-banner-benefits > span > svg {
+  color: #4d7cfb;
+}
+.start-banner-benefits strong,
+.start-banner-benefits small {
+  display: block;
+}
+.start-banner-benefits strong {
+  color: #51617e;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: -0.3px;
+}
+.start-banner-benefits small {
+  margin-top: 5px;
+  color: #9aa6bc;
+  font-size: 8px;
+}
+.start-banner > .button {
+  min-height: 39px;
+  padding-inline: 16px;
+  font-size: 11px;
+  border-radius: 8px;
+}
+@media (max-width: 1350px) {
+  .start-banner-benefits {
+    gap: 15px;
+    padding-inline: 8px;
+  }
+  .start-banner-benefits > span:last-child {
+    display: none;
+  }
+  .start-banner-copy h2 {
+    font-size: 15px;
+  }
+}
+@media (max-width: 980px) {
+  .start-banner {
+    padding: 23px;
+    gap: 14px;
+  }
+  .start-banner-benefits {
+    display: none;
+  }
+  .start-banner > .button {
+    margin-left: auto;
+  }
+  .start-banner-copy h2 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .start-banner {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 21px 18px;
+    margin-top: 22px;
+  }
+  .start-banner-icon > svg {
+    width: 27px;
+  }
+  .start-banner-copy {
+    width: calc(100% - 43px);
+  }
+  .start-banner-copy h2 {
+    font-size: 14px;
+  }
+  .start-banner-copy p {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+  .start-banner > .button {
+    width: 100%;
+    margin: 4px 0 0;
+    min-height: 43px;
+    font-size: 12px;
+  }
+}
