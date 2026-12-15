@@ -15,5 +15,5 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 export function useAuth() {
   const state = useContext(AuthContext);
   if (!state) throw new Error("AuthProvider 안에서 사용해야 합니다.");
-  return { ...state, login: authSession.login, logout: authSession.logout, retry: authSession.refreshSession };
+  return { ...state, login: authSession.login, logout: authSession.logout, retry: authSession.refreshSession, withAccessToken: authSession.withAccessToken };
 }

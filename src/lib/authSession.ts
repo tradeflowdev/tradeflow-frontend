@@ -26,6 +26,33 @@ export class AuthSession {
   private clearToken() { this.token = null; clearTimeout(this.timer); }
   private check(version: number) { if (version !== this.version) throw new CancelledSession(); }
 
+  // 토큰을 화면 상태·저장소에 노출하지 않고 로그인한 사용자의 API 요청에만 전달합니다.
+  withAccessToken = async <T>(work: (token: string) => Promise<T>): Promise<T> => {
+    const version = this.version;
+    if (!this.state.user || this.state.busy) throw new ApiError(401, "로그인이 필요합니다.");
+    try {
+      const token = this.token ?? await this.refreshAccess();
+      this.check(version);
+      let result: T;
+      try { result = await work(token); }
+      catch (error) {
+        this.check(version);
+        if (!(error instanceof ApiError) || error.status !== 401) throw error;
+        // 인증 실패 401만 한 번 갱신합니다. Upbit 키 오류나 네트워크 실패는 재전송하지 않습니다.
+        const replacement = await this.refreshAccess();
+        this.check(version);
+        result = await work(replacement);
+      }
+      this.check(version);
+      return result;
+    } catch (error) {
+      if (version === this.version && error instanceof ApiError && error.status === 401) {
+        this.clearToken(); this.publish({ user: null, error: null });
+      }
+      throw error;
+    }
+  };
+
   // 쿠키를 교체하는 요청은 순서대로 보냅니다. 지원 브라우저에서는 다른 탭과도 잠금을 공유합니다.
   private serialize<T>(work: () => Promise<T>): Promise<T> {
     const result = this.mutations.catch(() => {}).then(() => {

@@ -1,0 +1,18 @@
+/* 기존 홈의 타이포·버튼을 재사용하고 계정 연결 폼만 차분하게 구분합니다. */
+.settings-page { padding-top: 60px; padding-bottom: 90px; min-height: 70vh; }
+.settings-eyebrow { color: var(--green); font-size: 12px; font-weight: 750; letter-spacing: 1.5px; }
+.settings-page h1 { margin: 10px 0 30px; font-size: 32px; letter-spacing: -1px; }
+.settings-card { max-width: 760px; padding: 32px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+.settings-card-heading { display: flex; align-items: center; gap: 16px; }
+.settings-card h2 { margin: 0; font-size: 21px; }
+.settings-card p { color: #657168; font-size: 14px; line-height: 1.8; }
+.settings-badge { padding: 5px 10px; border-radius: 20px; background: #f0f3f1; color: #66766e; font-size: 12px; font-weight: 700; }
+.settings-badge.is-connected { background: #e9f9ef; color: #14794d; }
+.settings-field { display: grid; gap: 9px; margin: 20px 0; }
+.settings-field label { font-size: 14px; font-weight: 700; }
+.settings-field input { width: 100%; padding: 14px; border: 1px solid #dce5de; border-radius: 9px; background: #fff; }
+.settings-card .settings-note { font-size: 12px; color: #748178; }
+.settings-card .settings-error { color: #a33737; }
+.settings-card .settings-success { color: #14794d; }
+.settings-connection { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--border); }
+.settings-card button:disabled { opacity: .55; }
