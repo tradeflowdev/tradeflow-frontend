@@ -101,3 +101,29 @@ test("access token is refreshed before expiry", async t => {
   t.mock.timers.tick(30000); await setImmediate();
   assert.equal(api.refresh.mock.callCount(), 1);
 });
+
+// 보호된 API가 로그인 만료일 때만 한 번 갱신하고, 로그아웃 후 늦은 결과는 사용하지 않습니다.
+test("protected requests refresh once for 401 and do not retry exchange errors", async t => {
+  const { api, session } = context(); t.after(() => session.dispose());
+  await session.login(input);
+  let attempts = 0;
+  assert.equal(await session.withAccessToken(async token => {
+    assert.equal(token, "test-access");
+    if (++attempts === 1) throw new ApiError(401, "expired");
+    return "ok";
+  }), "ok");
+  assert.equal(api.refresh.mock.callCount(), 1);
+  let rejectedAttempts = 0;
+  await assert.rejects(session.withAccessToken(async () => { ++rejectedAttempts; throw new ApiError(422, "Upbit 인증 실패"); }));
+  assert.equal(rejectedAttempts, 1);
+});
+
+test("protected response is discarded after logout", async t => {
+  const { session } = context(); t.after(() => session.dispose());
+  await session.login(input);
+  let finish!: (value: string) => void;
+  const result = session.withAccessToken(() => new Promise<string>(resolve => { finish = resolve; }));
+  await session.logout();
+  finish("late-status");
+  await assert.rejects(result);
+});

@@ -3,6 +3,8 @@ import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import Logo from "../ui/Logo";
 import AuthActions from "../auth/AuthActions";
 import "./Header.css";
+import { useAuth } from "../auth/AuthProvider";
+import { goToHome } from "../../lib/navigation";
 
 export type HeaderAction =
   "login" | "signup" | "automation" | "portfolio" | "pricing" | "help";
@@ -98,6 +100,7 @@ const navigation = [
 ] as const;
 
 export default function Header({ onAction }: HeaderProps) {
+  const auth = useAuth();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -132,7 +135,7 @@ export default function Header({ onAction }: HeaderProps) {
   return (
     <header className="site-header" ref={headerRef}>
       <div className="container header-inner">
-        <a href="#top" className="brand-link" aria-label="TradeFlow 홈">
+        <a href="/home" onClick={event => { event.preventDefault(); goToHome(); }} className="brand-link" aria-label="TradeFlow 홈">
           {" "}
           <Logo />{" "}
         </a>
@@ -208,6 +211,14 @@ export default function Header({ onAction }: HeaderProps) {
           ))}
         </nav>
         <div className="header-actions">
+          {auth.user && <a className="text-link" href="/home/settings" onClick={event => {
+            event.preventDefault();
+            if (window.location.pathname !== "/home/settings") {
+              window.history.pushState(null, "", "/home/settings");
+              window.dispatchEvent(new PopStateEvent("popstate"));
+              window.scrollTo({ top: 0, behavior: "instant" });
+            }
+          }}>설정</a>}
           <AuthActions onLogin={() => onAction("login")} onSignup={() => onAction("signup")} />
           <button
             className="mobile-menu-toggle icon-button"

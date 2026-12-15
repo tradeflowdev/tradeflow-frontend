@@ -9,6 +9,7 @@ import StartBanner from "./components/home/StartBanner";
 import PreviewDialog from "./components/ui/PreviewDialog";
 import type { DialogState } from "./components/ui/PreviewDialog";
 import Landing from "./components/landing/Landing";
+import Settings from "./components/settings/Settings";
 
 // 첫 방문은 소개 장면으로 시작하고 기존 홈은 /home에서 계속 확인합니다.
 export default function App() {
@@ -18,11 +19,11 @@ export default function App() {
     window.addEventListener("popstate", change);
     return () => window.removeEventListener("popstate", change);
   }, []);
-  return path === "/home" ? <HomePage /> : <Landing />;
+  return path === "/home" || path === "/home/settings" ? <HomePage settings={path === "/home/settings"} /> : <Landing />;
 }
 
 // 기존 홈의 섹션과 인증 미리보기는 유지합니다.
-function HomePage() {
+function HomePage({ settings }: { settings: boolean }) {
   const [dialog, setDialog] = useState<DialogState | null>(null);
   const showStart = () => setDialog({ kind: "signup" });
 
@@ -33,6 +34,7 @@ function HomePage() {
       </a>
       <Header onAction={(kind) => setDialog({ kind })} />
       <main id="main-content">
+        {settings ? <Settings onLogin={() => setDialog({ kind: "login" })} /> : <>
         <Hero onStart={showStart} />
         <Markets onViewAll={() => setDialog({ kind: "market" })} />
         <Overview />
@@ -40,6 +42,7 @@ function HomePage() {
           onDetail={(strategy) => setDialog({ kind: "strategy", strategy })}
         />
         <StartBanner onStart={showStart} />
+        </>}
       </main>
       <Footer onAction={(kind) => setDialog({ kind })} />
       <PreviewDialog
