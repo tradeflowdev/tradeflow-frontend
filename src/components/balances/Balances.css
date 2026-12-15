@@ -1,0 +1,16 @@
+/* 기존 홈의 색상·버튼을 재사용하고 실제 잔고를 읽기 쉬운 표로 표시합니다. */
+.balance-page { padding-top: 60px; padding-bottom: 90px; min-height: 70vh; }
+.balance-eyebrow { color: var(--green); font-size: 12px; font-weight: 750; letter-spacing: 1.5px; }
+.balance-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.balance-heading h1, .balance-page > h1 { margin: 10px 0 20px; font-size: 32px; letter-spacing: -1px; }
+.balance-description { color: #657168; line-height: 1.8; margin-bottom: 28px; }
+.balance-card { padding: 32px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+.balance-time, .balance-note { color: #748178; font-size: 13px; line-height: 1.8; }
+.balance-card [role="alert"] { color: #a33737; }
+.balance-table-scroll { overflow-x: auto; }
+.balance-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.balance-table caption { text-align: left; padding: 15px 0; font-weight: 700; }
+.balance-table th, .balance-table td { padding: 20px 14px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+.balance-table th:first-child { text-align: left; }
+.balance-table thead { color: #657168; background: #f7faf8; }
+.balance-table small { color: #748178; }
