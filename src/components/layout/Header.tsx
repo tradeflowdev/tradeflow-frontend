@@ -4,7 +4,7 @@ import Logo from "../ui/Logo";
 import AuthActions from "../auth/AuthActions";
 import "./Header.css";
 import { useAuth } from "../auth/AuthProvider";
-import { goToHome } from "../../lib/navigation";
+import { goToHome, navigateTo } from "../../lib/navigation";
 
 export type HeaderAction =
   "login" | "signup" | "automation" | "portfolio" | "pricing" | "help";
@@ -62,8 +62,8 @@ const navigation = [
     items: [
       {
         label: "내 자산 현황",
-        description: "자산과 포지션을 한곳에서",
-        action: "portfolio",
+        description: "Upbit 실전 계좌 잔고 조회",
+        href: "/home/balances",
       },
       {
         label: "거래 내역",
@@ -183,7 +183,10 @@ export default function Header({ onAction }: HeaderProps) {
                 </span>
                 {menu.items.map((item) =>
                   "href" in item ? (
-                    <a key={item.label} href={item.href} onClick={closeMenus}>
+                    <a key={item.label} href={item.href} onClick={event => {
+                      if (item.href === "/home/balances") { event.preventDefault(); navigateTo("/home/balances"); }
+                      closeMenus();
+                    }}>
                       <span>
                         <strong>{item.label}</strong>
                         <small>{item.description}</small>

@@ -8,7 +8,11 @@ export default defineConfig({
     host: "127.0.0.1", port: 5173, strictPort: true,
     // kind Identity의 port-forward(8000:8000)로 전달합니다.
     // 브라우저는 /auth로 요청하므로 Refresh Cookie의 경로와 출처를 유지합니다.
-    proxy: { "/auth": { target: "http://127.0.0.1:8000", changeOrigin: false } },
+    proxy: {
+      "/auth": { target: "http://127.0.0.1:8000", changeOrigin: false },
+      // 실전 Asset의 로컬 port-forward로 전달하며 내부 서비스 API는 공개하지 않습니다.
+      "/assets/live": { target: "http://127.0.0.1:8001", changeOrigin: false },
+    },
   },
   preview: { host: "127.0.0.1", port: 4173, strictPort: true },
 });
