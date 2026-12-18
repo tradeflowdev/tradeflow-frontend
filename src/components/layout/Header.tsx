@@ -36,9 +36,9 @@ const navigation = [
         href: "#strategies",
       },
       {
-        label: "전략 가이드",
-        description: "전략의 원리부터 차근차근",
-        action: "help",
+        label: "전략 신호 평가",
+        description: "파라미터 선택과 완성 캔들 신호",
+        href: "/home/signals",
       },
     ],
   },
@@ -184,7 +184,7 @@ export default function Header({ onAction }: HeaderProps) {
                 {menu.items.map((item) =>
                   "href" in item ? (
                     <a key={item.label} href={item.href} onClick={event => {
-                      if (item.href === "/home/balances") { event.preventDefault(); navigateTo("/home/balances"); }
+                      if (item.href === "/home/balances" || item.href === "/home/signals") { event.preventDefault(); navigateTo(item.href); }
                       closeMenus();
                     }}>
                       <span>

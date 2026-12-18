@@ -4,7 +4,7 @@ export function goToHome() {
 }
 
 // 계정 화면 사이를 이동할 때 로그인 상태를 유지합니다.
-export function navigateTo(path: "/home" | "/home/settings" | "/home/balances") {
+export function navigateTo(path: "/home" | "/home/settings" | "/home/balances" | "/home/signals") {
   if (window.location.pathname !== path) {
     window.history.pushState(null, "", path);
     window.dispatchEvent(new PopStateEvent("popstate"));
