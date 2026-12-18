@@ -11,6 +11,7 @@ import type { DialogState } from "./components/ui/PreviewDialog";
 import Landing from "./components/landing/Landing";
 import Settings from "./components/settings/Settings";
 import Balances from "./components/balances/Balances";
+import SignalEvaluation from "./components/signals/SignalEvaluation";
 
 // 첫 방문은 소개 장면으로 시작하고 기존 홈은 /home에서 계속 확인합니다.
 export default function App() {
@@ -20,7 +21,7 @@ export default function App() {
     window.addEventListener("popstate", change);
     return () => window.removeEventListener("popstate", change);
   }, []);
-  return ["/home", "/home/settings", "/home/balances"].includes(path) ? <HomePage path={path} /> : <Landing />;
+  return ["/home", "/home/settings", "/home/balances", "/home/signals"].includes(path) ? <HomePage path={path} /> : <Landing />;
 }
 
 // 기존 홈의 섹션과 인증 미리보기는 유지합니다.
@@ -35,7 +36,7 @@ function HomePage({ path }: { path: string }) {
       </a>
       <Header onAction={(kind) => setDialog({ kind })} />
       <main id="main-content">
-        {path === "/home/settings" ? <Settings onLogin={() => setDialog({ kind: "login" })} /> : path === "/home/balances" ? <Balances onLogin={() => setDialog({ kind: "login" })} /> : <>
+        {path === "/home/settings" ? <Settings onLogin={() => setDialog({ kind: "login" })} /> : path === "/home/balances" ? <Balances onLogin={() => setDialog({ kind: "login" })} /> : path === "/home/signals" ? <SignalEvaluation /> : <>
         <Hero onStart={showStart} />
         <Markets onViewAll={() => setDialog({ kind: "market" })} />
         <Overview />

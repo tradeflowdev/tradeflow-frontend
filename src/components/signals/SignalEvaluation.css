@@ -1,0 +1,30 @@
+/* 기존 홈의 색상/버튼을 재사용하고 설정과 결과를 명확히 나눕니다. */
+.signal-page { padding-top: 55px; padding-bottom: 80px; min-height: 75vh; }
+.signal-eyebrow { color: var(--green); font-size: 12px; letter-spacing: 1.5px; font-weight: 750; }
+.signal-page h1 { margin: 12px 0 20px; font-size: 32px; letter-spacing: -1px; }
+.signal-intro, .signal-hint, .signal-rule { color: #657168; line-height: 1.8; }
+.signal-intro { margin-bottom: 30px; max-width: 850px; }
+.signal-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: start; }
+.signal-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; background: white; min-width: 0; }
+.signal-card h2 { font-size: 18px; margin: 0 0 22px; }
+.signal-card-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.signal-card-heading .text-link { font-size: 12px; }
+.signal-form label { display: flex; flex-direction: column; gap: 9px; font-size: 13px; font-weight: 650; }
+.signal-form select { width: 100%; min-width: 0; padding: 12px; border: 1px solid var(--border); border-radius: 9px; background: #fff; color: inherit; font: inherit; }
+.signal-form select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.signal-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+.signal-rule, .signal-hint { font-size: 12px; }
+.signal-form .button { margin-top: 12px; width: 100%; }
+.signal-error { color: #a33737; line-height: 1.7; }
+.signal-empty { color: #748178; padding: 40px 0; }
+.signal-status { display: inline-block; border-radius: 9px; padding: 11px 15px; font-size: 17px; margin: 4px 0 12px; }
+.signal-status--buy { background: #edf8ef; color: #19713c; }
+.signal-status--sell { background: #fff0ef; color: #a33737; }
+.signal-status--hold { background: #f1f3fa; color: #43516f; }
+.signal-status--deferred { background: #fff7e7; color: #825c18; }
+.signal-table-scroll { overflow-x: auto; }
+.signal-result table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.signal-result caption { text-align: left; margin: 20px 0 12px; font-weight: 650; }
+.signal-result td, .signal-result th { text-align: right; padding: 13px 8px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.signal-result th:first-child { width: 24%; text-align: left; }
+@media (max-width: 900px) { .signal-layout { grid-template-columns: minmax(0, 1fr); } }
